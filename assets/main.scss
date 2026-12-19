@@ -118,3 +118,59 @@ body,
 .highlight .p {
   color: #222222;
 }
+
+/* Keep the main page surfaces white */
+html,
+body,
+.page-content,
+.page-content > .wrapper {
+  background-color: #ffffff;
+  background-image: none;
+}
+
+/* Python syntax colors */
+.highlighter-rouge .highlight .bp {
+  color: #0000a8; /* self and other built-in names */
+}
+
+.highlighter-rouge .highlight .nb {
+  color: #795e26; /* Built-in functions, such as abs() */
+}
+
+.highlighter-rouge .highlight .k,
+.highlighter-rouge .highlight .kc,
+.highlighter-rouge .highlight .kd,
+.highlighter-rouge .highlight .kn,
+.highlighter-rouge .highlight .kp,
+.highlighter-rouge .highlight .kr,
+.highlighter-rouge .highlight .ow {
+  color: #0000a8; /* Keywords */
+}
+
+.highlighter-rouge .highlight .c,
+.highlighter-rouge .highlight .c1,
+.highlighter-rouge .highlight .cm {
+  color: #367a36; /* Comments */
+  font-style: italic;
+}
+
+.highlighter-rouge .highlight .s,
+.highlighter-rouge .highlight .s1,
+.highlighter-rouge .highlight .s2,
+.highlighter-rouge .highlight .sd {
+  color: #a31515; /* Strings */
+}
+
+.highlighter-rouge .highlight .m,
+.highlighter-rouge .highlight .mi,
+.highlighter-rouge .highlight .mf {
+  color: #12613b; /* Numbers */
+}
+
+.highlighter-rouge .highlight .nf,
+.highlighter-rouge .highlight .fm {
+  color: #795e26; /* Function names */
+}
+
+.highlighter-rouge .highlight .nc {
+  color: #267f99; /* Class names */
