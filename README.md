@@ -3,7 +3,7 @@
 MicroPython firmware for a differential-drive Romi robot. The system uses a 13-channel line sensor, wheel encoders, a BNO055 IMU, bump switches, and cooperative tasks for mission sequencing and motor control.
 
 **Team:** Lucas Kasper and Noah Malak  
-**Project portfolio:** [View the project site](<ADD_PROJECT_SITE_URL>)
+**Project portfolio:** [View the project site](https://lkasper04.github.io/ME-4305-Term-Project/)
 
 ## Requirements
 

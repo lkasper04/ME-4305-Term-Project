@@ -7,7 +7,7 @@ title: Romi Autonomous Navigation
 
 An autonomous navigation project for ME 4305 using a differential-drive Romi robot, MicroPython, a 13-channel line sensor, wheel encoders, an inertial measurement unit (IMU), and bump switches. A cooperative task scheduler coordinates the robot's mission logic and independent wheel controllers.
 
-**[Project repository](<ADD_REPOSITORY_URL>)**  
+**[Project repository](https://github.com/lkasper04/ME-4305-Term-Project)**  
 **Team:** Lucas Kasper and Noah Malak  
 **Official run:** [Watch the video](#official-run)  
 **Additional trials:** [Add video links and a short description of each]
