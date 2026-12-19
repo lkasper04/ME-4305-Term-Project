@@ -1,0 +1,95 @@
+---
+---
+
+@import "minima";
+
+/* Widen the page and reduce the side margins. */
+.wrapper {
+  max-width: 1100px;
+  padding-right: 24px;
+  padding-left: 24px;
+}
+
+/* Wrap long code lines within their boxes. */
+pre,
+.highlight pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+pre code {
+  white-space: inherit;
+}
+
+/* VS Code–style code blocks */
+.highlighter-rouge .highlight,
+.highlighter-rouge pre.highlight {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  border: none;
+  border-radius: 6px;
+}
+
+.highlighter-rouge pre.highlight {
+  padding: 16px;
+  font-family: Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Comments */
+.highlight .c,
+.highlight .c1,
+.highlight .cm {
+  color: #6a9955;
+  font-style: italic;
+}
+
+/* Keywords */
+.highlight .k,
+.highlight .kc,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr {
+  color: #c586c0;
+}
+
+/* Strings */
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sd {
+  color: #ce9178;
+}
+
+/* Numbers */
+.highlight .m,
+.highlight .mf,
+.highlight .mi {
+  color: #b5cea8;
+}
+
+/* Functions and classes */
+.highlight .nf,
+.highlight .fm {
+  color: #dcdcaa;
+}
+
+.highlight .nc {
+  color: #4ec9b0;
+}
+
+/* Operators and punctuation */
+.highlight .o,
+.highlight .ow,
+.highlight .p {
+  color: #d4d4d4;
+}
+
+/* Names and built-in functions */
+.highlight .n,
+.highlight .nv,
+.highlight .nb {
+  color: #9cdcfe;
+}
