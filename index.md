@@ -231,16 +231,33 @@ The video below shows our official run on the game track, including the robot's 
 
 [Open the official-run video](assets/official_run.mp4)
 
-- **Official run:** See the video above; [add the observed outcome and any remaining limitations].
-- **Repeatability:** [Describe the additional trials and what each recording shows.]
+### Additional Timed Runs
+
+<p>These recordings show two additional timed runs on the game track, demonstrating repeatability.</p>
+
+<p align="center">
+  <video controls preload="metadata" width="400">
+    <source src="{{ '/assets/timed_trial1.mp4' | relative_url }}" type="video/mp4">
+    Your browser does not support embedded video.
+  </video>
+  <br>
+  <em>Timed run 1</em>
+</p>
+
+<p align="center">
+  <video controls preload="metadata" width="400">
+    <source src="{{ '/assets/timed_trial2.mp4' | relative_url }}" type="video/mp4">
+    Your browser does not support embedded video.
+  </video>
+  <br>
+  <em>Timed run 2</em>
+</p>
 
 ## Current Limitations
 
-- **Validation and results:** The code alone cannot establish which maneuvers were completed in the official run, repeatability, or actual scheduler timing.
-- **Sensor Calibation:** The 13-channel IR reflectance sensor array used for line sensing is very sensitive to calibration. Changing contrast or lighting may affect the reliability of the loaded calibration, and can lead to a failed run.
-- **Distance and heading:** Estimated travel depends on the observer state interpretation, wheel radius, traction, and timing. IMU calibration and heading behavior can affect turns and lane changes.
-- **Wall approach:** The mission advances after either a bump event or the 650 mm travel limit, so entering the reverse state alone does not confirm wall contact.
-- **Line sensing:** Line detection depends on calibration and track conditions. A missing centroid has different effects in different mission states, including initiating the final maneuver.
+- **Distance and Heading:** Estimated travel depends on the observer state interpretation, wheel radius, traction, and timing. IMU calibration and heading behavior can affect turns and lane changes. Failure to acquire an accurate reference heading prior to entering the loop section may cause a premature or delayed exit, depending on the accuracy of the accumulated encoder-distance check.
+- **Wall Approach:** The mission advances after either a bump event or the 650 mm travel limit, so entering the reverse state alone does not confirm wall contact. However, through repeated testing, it was found that the bump event occurs before the distance limit is reached.
+- **Line Sensing:** Line detection depends on calibration and track conditions. The 13-channel IR reflectance sensor array used for line sensing is very sensitive to calibration. Varying contrast or lighting may affect the reliability of the loaded calibration, and may lead to a failed detection of the new line after executing a lane change.
 
 <script type="text/x-mathjax-config">
 MathJax.Hub.Config({tex2jax: {inlineMath: [["$", "$"], ["\\(", "\\)"]]}});
