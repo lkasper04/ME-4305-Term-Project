@@ -3,36 +3,42 @@
 
 @import "minima";
 
-/* White page and wider content area */
-body {
+/* Page background and content width */
+html,
+body,
+.page-content {
   background-color: #ffffff;
   color: #222222;
 }
 
 .wrapper {
   max-width: 1100px;
-  padding-right: 24px;
   padding-left: 24px;
+  padding-right: 24px;
 }
 
-/* Remove the theme's header, footer, and generated page title.
-   The heading written in index.md remains visible. */
+/* Hide the theme's header, footer, and generated page title */
 .site-header,
 .site-footer,
 .page-content .post-header {
   display: none;
 }
 
-/* White code blocks with a subtle border */
+/* Code block container */
+.highlighter-rouge,
 .highlighter-rouge .highlight,
-.highlighter-rouge pre.highlight {
+.highlighter-rouge pre.highlight,
+.highlighter-rouge pre,
+.highlighter-rouge pre code {
   background-color: #ffffff;
   color: #222222;
-  border-radius: 4px;
 }
 
-.highlighter-rouge pre.highlight {
+/* Code block border, spacing, and wrapping */
+.highlighter-rouge pre.highlight,
+.highlighter-rouge pre {
   border: 1px solid #d5d5d5;
+  border-radius: 4px;
   padding: 16px;
   font-family: Consolas, "Liberation Mono", Menlo, monospace;
   font-size: 0.9rem;
@@ -41,22 +47,30 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* Prevent the theme from coloring behind individual code lines */
-.highlighter-rouge pre code {
+/* Remove backgrounds behind individual lines and tokens */
+.highlighter-rouge pre code,
+.highlighter-rouge pre code span {
   background: transparent;
+}
+
+.highlighter-rouge pre code {
   border: 0;
   padding: 0;
+  font-family: inherit;
+  font-size: inherit;
   white-space: inherit;
 }
 
-/* Python syntax colors */
+/* Comments */
 .highlight .c,
 .highlight .c1,
-.highlight .cm {
-  color: #367a36; /* Comments */
+.highlight .cm,
+.highlight .cs {
+  color: #367a36;
   font-style: italic;
 }
 
+/* Keywords */
 .highlight .k,
 .highlight .kc,
 .highlight .kd,
@@ -64,35 +78,43 @@ body {
 .highlight .kp,
 .highlight .kr,
 .highlight .ow {
-  color: #0000a8; /* Keywords */
+  color: #0000a8;
+  font-weight: normal;
 }
 
+/* Strings */
 .highlight .s,
 .highlight .s1,
 .highlight .s2,
-.highlight .sd {
-  color: #a31515; /* Strings */
+.highlight .sd,
+.highlight .sb,
+.highlight .se {
+  color: #a31515;
 }
 
+/* Numbers */
 .highlight .m,
 .highlight .mf,
-.highlight .mi {
-  color: #12613b; /* Numbers */
+.highlight .mi,
+.highlight .mh {
+  color: #12613b;
 }
 
+/* Functions and classes */
 .highlight .nf,
 .highlight .fm {
-  color: #795e26; /* Function names */
+  color: #795e26;
 }
 
 .highlight .nc {
-  color: #267f99; /* Class names */
+  color: #267f99;
 }
 
+/* Variable names, operators, and punctuation */
 .highlight .n,
 .highlight .nv,
 .highlight .nb,
 .highlight .o,
 .highlight .p {
-  color: #222222; /* Names, operators, and punctuation */
+  color: #222222;
 }
