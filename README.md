@@ -1,51 +1,57 @@
-# Romi Autonomous Navigation | ME 4305
+# Romi Autonomous Navigation
 
-MicroPython firmware for a differential-drive Romi robot. The system uses a 13-channel line sensor, wheel encoders, a BNO055 IMU, bump switches, and cooperative tasks for mission sequencing and motor control.
+MicroPython firmware for an autonomous differential-drive Romi robot developed for ME 4305. The robot uses a 13-channel line sensor, wheel encoders, a BNO055 inertial measurement unit (IMU), and bump switches to navigate a course. A cooperative scheduler coordinates mission logic, motor control, and input handling.
 
 **Team:** Lucas Kasper and Noah Malak  
-**Project portfolio:** [View the project site](https://lkasper04.github.io/ME-4305-Term-Project/)
+**Portfolio:** [Project design, diagrams, and run videos](https://lkasper04.github.io/ME-4305-Term-Project/)
 
-## Requirements
+## Hardware and software requirements
 
-- STM32 board with compatible MicroPython firmware, including `pyb` and `ulab`.
-- Differential-drive Romi platform with two motors and encoders, a 13-channel line sensor, BNO055 IMU, bump switches, and a user button.
-- The `cotask.py` cooperative scheduler from the ME 4305 course library and must be available on the board.
-- A serial console such as PuTTY for calibration prompts and runtime output.
+- A compatible STM32 board running MicroPython with the `pyb` and `ulab` modules.
+- A differential-drive Romi platform with two motors and quadrature encoders, motor drivers, a 13-channel line sensor, a BNO055 IMU, bump switches, and a user button.
+- The ME 4305 cooperative scheduling library: `cotask.py` must be available on the board. `task_share.py` provides the queue used by the project.
+- A USB connection and serial terminal or MicroPython development environment for file transfer, calibration prompts, and diagnostic output.
 
-The code also imports standard or firmware-provided modules including `math`, `time`, `json`, `array`, `struct`, `gc`, `machine`, and `micropython`. The selected MicroPython build must provide the required APIs.
+The project-specific pin assignments and timer configuration are in `main.py` and `boot.py`. These settings are specific to the team's hardware and must be checked before running the code on another setup.
 
-## Program files
+## Repository contents
 
-| File | Purpose |
+| File or folder | Purpose |
 | --- | --- |
-| `boot.py` | Initializes motor-driver sleep and PWM pins to low at boot |
-| `main.py` | Configures hardware, calibration, shared objects, and scheduled tasks |
-| `task_mastermind.py` | Mission state machine, steering, lane changes, turns, and distance moves |
-| `taskmotor.py` | Independent motor control tasks and observer integration |
-| `closedloop.py` | Discrete PI controller and conditional anti-windup |
-| `motorobserver.py` | Motor state observer using MATLAB-exported matrices |
-| `motordriver.py`, `encoder.py` | Motor-driver and quadrature-encoder interfaces |
-| `linesensor.py`, `line_calibration.py` | Line-sensor readings, normalization, and calibration helpers |
-| `BNO055.py` | IMU communication and calibration |
-| `taskswitch.py`, `task_button.py` | Bump-switch event handling and debounced mission-start button |
-| `task_share.py` | Shared data and queue support; the bump queue uses this module |
-| `cotask.py` | Course-provided ME 4305 cooperative scheduler; not included in this package |
+| `main.py` | Configures hardware, shared values, calibration, and scheduled tasks. |
+| `boot.py` | Initializes motor sleep and PWM pins low at startup. |
+| `task_mastermind.py` | Implements the mission state machine and navigation behaviors. |
+| `taskmotor.py` | Runs the individual wheel motor control tasks. |
+| `closedloop.py` | Implements the discrete PI controller. |
+| `motorobserver.py` | Estimates motor states using a discrete observer. |
+| `motordriver.py`, `encoder.py` | Interface with the motor drivers and encoders. |
+| `linesensor.py`, `line_calibration.py` | Read and calibrate the line-sensor array. |
+| `BNO055.py` | Interfaces with the IMU and its calibration data. |
+| `taskswitch.py`, `task_button.py` | Handle bump-switch events and the user button. |
+| `task_share.py` | Provides the shared queue used for bump events. |
+| `index.md`, `_config.yml` | Portfolio content and GitHub Pages configuration. |
+| `assets/main.scss` | Customizes the Minima theme, including page layout and code formatting; Jekyll compiles it to CSS. |
+| `assets/` | Contains the stylesheet, images, diagrams, and run videos used by the portfolio. |
 
-The uploaded copies were renamed to the module names above for this package. The supplied project modules are included; the course-provided `cotask.py` scheduler is not included in this package.
+The cooperative scheduler (`cotask.py`) and shared-data support (`task_share.py`) are part of the ME 4305 course library; they were not authored by the project team. `cotask.py` is not included in the available project copy and must be obtained separately.
 
 ## Setup and operation
 
-1. Copy the program files to the MicroPython board, preserving their filenames. Add the ME 4305 library’s `cotask.py` to the board and confirm the pin assignments in `main.py` and `boot.py` match the hardware.
-2. Connect to the serial console. Run `main.py` or use the board's normal startup behavior. `boot.py` sets the motor sleep and PWM pins low during boot.
-3. If `line_calibration.json` is absent or invalid, the program prompts for black and white line-sensor readings and saves calibration data. If a valid `BNO_calibration.json` profile is unavailable, the program starts IMU calibration and saves a profile. Existing valid calibration files may be copied to the board; they were not included in this package.
-4. Position the robot at the course starting point and press the blue user button to start the mission.
-5. Interrupting the scheduler with `KeyboardInterrupt` disables the motor drivers and prints the task profile. Measure task timing on the target hardware before making timing claims.
+1. Install a compatible MicroPython build on the STM32 board. Confirm that the required `pyb` and `ulab` APIs are available.
+2. Copy the Python modules needed by the firmware to the board, preserving their filenames. Add `cotask.py` from the ME 4305 library if it is not already installed.
+3. Check the motor, encoder, line-sensor, IMU, switch, and button connections against the pin and timer assignments in `main.py` and `boot.py`.
+4. Connect a serial terminal and start `main.py`, or reset the board if it is configured to run `main.py` automatically. Keep the robot supported while checking motor direction and startup behavior.
+5. If `line_calibration.json` cannot be loaded, follow the serial prompts to place the line sensors over black and white surfaces. The program saves the readings to that file. If `BNO_calibration.json` cannot be loaded, follow the IMU calibration procedure and save the resulting profile. Existing calibration files are specific to the hardware and setup.
+6. Place the robot at the intended start location and press the blue user button to activate the mission.
+7. To stop the scheduler from the serial terminal, use `Ctrl+C`. The main loop disables the motor drivers and prints the task profile when it catches the interruption.
 
-**Startup behavior:** `main.py` initializes both motor-active cells to `True`. Consequently, the motor tasks can enter their standalone-test logic before the mission button is pressed; with empty `setpoint` and `duration` lists, their code defaults to a zero setpoint and a 1,000 ms test duration. Verify this behavior on the target hardware when preparing a run.
+**Startup note:** In the available `main.py`, both motor-active cells are initialized to `True`. The motor tasks also contain standalone-test behavior. Verify startup behavior with the wheels clear of the ground before placing the robot on the course.
 
-## Control and task structure
+## Program structure
 
-Mastermind uses line-sensor and IMU measurements with estimated wheel velocities to produce left and right speed setpoints. Each motor task uses its own observer estimate for PI velocity feedback and publishes that estimate to Mastermind for distance estimation. A switch interrupt callback adds bump events to `bump_queue`; Mastermind consumes them. The blue-button task sets the shared mission flag.
+`Mastermind` sequences the mission and calculates left and right wheel-speed setpoints from line-sensor and IMU feedback. The two motor tasks use PI control with observer-estimated wheel velocity as feedback. Each motor task publishes its velocity estimate for use in mission calculations. The bump-switch callback places events in a shared queue, and the user-button task controls the mission-active flag.
+
+The following periods and priorities are configured in the supplied `main.py`:
 
 | Task | Period | Priority |
 | --- | ---: | ---: |
@@ -55,10 +61,12 @@ Mastermind uses line-sensor and IMU measurements with estimated wheel velocities
 | `Switches` | 30 ms | 3 |
 | `BlueBtn` | 25 ms | 2 |
 
-Periods are configured values; actual scheduling performance requires profiling on the hardware.
+These are configured scheduler periods, not measured execution times. Use the scheduler's profiling output and target-hardware tests to evaluate actual timing.
 
-## Project site files
+## Calibration and adaptation
 
-- `index.md` contains the portfolio page.
-- `assets/` contains the photographs, task and state diagrams, controller diagrams, and observer-response plot.
-- `_config.yml` provides the Jekyll theme configuration.
+- `line_calibration.json` stores the recorded black and white line-sensor values; `BNO_calibration.json` stores the IMU calibration profile. Recalibrate when appropriate for the hardware or operating conditions.
+- The mission states, distances, steering parameters, and turn commands are course-specific. Review `task_mastermind.py` before attempting a different layout.
+- Motor gains and other shared defaults are configured in `main.py`. Validate changes on the robot and keep the wheels clear of obstructions during initial tests.
+
+See the [project portfolio](https://lkasper04.github.io/ME-4305-Term-Project/) for the control architecture, task and state diagrams, course strategy, and video demonstrations.
