@@ -3,93 +3,96 @@
 
 @import "minima";
 
-/* Widen the page and reduce the side margins. */
+/* White page and wider content area */
+body {
+  background-color: #ffffff;
+  color: #222222;
+}
+
 .wrapper {
   max-width: 1100px;
   padding-right: 24px;
   padding-left: 24px;
 }
 
-/* Wrap long code lines within their boxes. */
-pre,
-.highlight pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+/* Remove the theme's header, footer, and generated page title.
+   The heading written in index.md remains visible. */
+.site-header,
+.site-footer,
+.page-content .post-header {
+  display: none;
 }
 
-pre code {
-  white-space: inherit;
-}
-
-/* VS Code–style code blocks */
+/* White code blocks with a subtle border */
 .highlighter-rouge .highlight,
 .highlighter-rouge pre.highlight {
-  background: #1e1e1e;
-  color: #d4d4d4;
-  border: none;
-  border-radius: 6px;
+  background-color: #ffffff;
+  color: #222222;
+  border-radius: 4px;
 }
 
 .highlighter-rouge pre.highlight {
+  border: 1px solid #d5d5d5;
   padding: 16px;
   font-family: Consolas, "Liberation Mono", Menlo, monospace;
   font-size: 0.9rem;
   line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-/* Comments */
+/* Prevent the theme from coloring behind individual code lines */
+.highlighter-rouge pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  white-space: inherit;
+}
+
+/* Python syntax colors */
 .highlight .c,
 .highlight .c1,
 .highlight .cm {
-  color: #6a9955;
+  color: #367a36; /* Comments */
   font-style: italic;
 }
 
-/* Keywords */
 .highlight .k,
 .highlight .kc,
 .highlight .kd,
 .highlight .kn,
 .highlight .kp,
-.highlight .kr {
-  color: #c586c0;
+.highlight .kr,
+.highlight .ow {
+  color: #0000a8; /* Keywords */
 }
 
-/* Strings */
 .highlight .s,
 .highlight .s1,
 .highlight .s2,
 .highlight .sd {
-  color: #ce9178;
+  color: #a31515; /* Strings */
 }
 
-/* Numbers */
 .highlight .m,
 .highlight .mf,
 .highlight .mi {
-  color: #b5cea8;
+  color: #12613b; /* Numbers */
 }
 
-/* Functions and classes */
 .highlight .nf,
 .highlight .fm {
-  color: #dcdcaa;
+  color: #795e26; /* Function names */
 }
 
 .highlight .nc {
-  color: #4ec9b0;
+  color: #267f99; /* Class names */
 }
 
-/* Operators and punctuation */
-.highlight .o,
-.highlight .ow,
-.highlight .p {
-  color: #d4d4d4;
-}
-
-/* Names and built-in functions */
 .highlight .n,
 .highlight .nv,
-.highlight .nb {
-  color: #9cdcfe;
+.highlight .nb,
+.highlight .o,
+.highlight .p {
+  color: #222222; /* Names, operators, and punctuation */
 }
