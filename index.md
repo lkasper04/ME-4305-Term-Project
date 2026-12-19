@@ -1,8 +1,3 @@
----
-layout: default
-title: Romi Autonomous Navigation
----
-
 # Romi Autonomous Navigation | ME 4305
 
 An autonomous navigation project for ME 4305 using a differential-drive Romi robot, MicroPython, a 13-channel line sensor, wheel encoders, an inertial measurement unit (IMU), and bump switches. A cooperative task scheduler coordinates the robot's mission logic and independent wheel controllers.
@@ -114,7 +109,7 @@ $$
 Here, $\hat{\Omega}_k$ is the observer velocity estimate available at the start of the motor-task update. The proportional term reacts to the current error; the integral term addresses persistent error. The requested voltage is limited to the motor driver's operating range:
 
 $$
-u_k = \operatorname{sat}_{[u_{\min},u_{\max}]}\left(u_{\mathrm{req},k}\right)
+u_k = \mathrm{sat}_{[u_{\min},u_{\max}]}\left(u_{\mathrm{req},k}\right)
 $$
 
 When the requested voltage exceeds the available range, continuing to accumulate error in the same direction can produce integral windup and delay recovery. Conditional integration holds the accumulator in that case while allowing it to update when the error drives the command back toward the available range:
